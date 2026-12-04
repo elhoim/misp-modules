@@ -6,6 +6,8 @@ from urllib.parse import urlparse
 import vt
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
+from misp_modules.lib.observation_times import set_observation_window
+
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
@@ -42,6 +44,7 @@ moduleinfo = {
 
 moduleconfig = [
     "apikey",
+    "event_limit",
     "proxy_host",
     "proxy_port",
     "proxy_username",
@@ -96,6 +99,10 @@ class VirusTotalParser:
         permalink = f"https://www.virustotal.com/gui/{report.type}/{report.id}"
 
         vt_object = MISPObject("virustotal-report")
+        if report.type in ("file", "url"):
+            set_observation_window(
+                vt_object, report.get("first_submission_date"), report.get("last_submission_date")
+            )
         vt_object.add_attribute("permalink", type="link", value=permalink)
         detection_ratio = f"{analysis['malicious']}/{total}" if analysis else "-/-"
         vt_object.add_attribute(
