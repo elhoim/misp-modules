@@ -275,6 +275,40 @@ Backscatter.io module to bring mass-scanning observations into MISP.
 
 -----
 
+#### [BreachSpider Lookup](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/breachspider.py)
+
+<img src=../logos/breachspider.png height=60>
+
+An expansion and hover module to find the CVEs that affect an industrial (ICS/OT) or IT product at its exact version, or to look up one CVE, with BreachSpider.
+[[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/breachspider.py)]
+
+- **features**:
+>The module takes a CPE or a vulnerability attribute as input and queries the [BreachSpider API](https://breachspider.com/developers).
+>
+>A CPE must name a product and its version, for example `cpe:2.3:o:moxa:eds-518a_firmware:3.5:*:*:*:*:*:*:*`. The module returns an annotation with the assessment, and a vulnerability object for each CVE that is confirmed or may apply to that version. The comment of each object gives the affected range with its source, the fix, and whether CISA lists the CVE as known exploited. CVEs that likely do not affect the version are left out. An assessment without CVEs never means that the product is secure, and a product that could not be identified is reported as not assessed.
+>
+>A vulnerability attribute must be a CVE id, and returns one vulnerability object.
+>
+>The first_seen and last_seen of every object are the observation time of the lookup: the time the BreachSpider API answered, from its Date header (UTC). They are not the publication or modification dates of the CVE, which are kept in the published and modified attributes.
+
+- **config**:
+>{'api_key': 'BreachSpider API key. Required. Get one at https://breachspider.com/developers', 'max_cves': 'Maximum number of CVEs returned for a CPE, most urgent first: 1 to 250 (default: 50).'}
+
+- **input**:
+>A CPE attribute with a version, or a vulnerability attribute (CVE id).
+
+- **output**:
+>Vulnerability objects, and for a CPE an annotation object with the assessment.
+
+- **references**:
+> - https://breachspider.com/developers
+> - https://breachspider.com/docs/
+
+- **requirements**:
+>A BreachSpider API key
+
+-----
+
 #### [BTC Scam Check](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/btc_scam_check.py)
 
 <img src=../logos/bitcoin.png height=60>
@@ -4188,13 +4222,13 @@ Module to enrich a file or URL with VMware NSX Defender.
 
 <img src=../logos/vpndetection.png height=60>
 
-An expansion and hover module to check an IP address for VPN, privacy relay, Tor, hosting, CDN and proxy use with VPNDetection, with its country and ASN. No API key is needed.
+An expansion and hover module to check an IP address for VPN, privacy relay, Tor, hosting, CDN and proxy use with VPNDetection, with its country and ASN. It works without an API key, and a free key keeps the VPN flag.
 [[source code](https://github.com/MISP/misp-modules/tree/main/misp_modules/modules/expansion/vpndetection.py)]
 
 - **features**:
 >The module takes an IP address attribute as input and looks it up with the [VPNDetection API](https://vpndetection.io/api). It returns a geolocation object, an asn object, and a vpndetection-ip object with the detection flags that are set, each with its provider where one is known, its confidence and the date the address was last seen as such.
 >
->The `api_key` is optional. Without one the API answers whether the address is a VPN, a privacy relay or a Tor exit, the relay's provider, the country and the ASN. With a key it also answers the hosting, CDN and residential, datacenter, mobile and public proxy flags, the VPN and hosting providers, the anycast, mobile carrier and satellite flags, whether the address runs an SSH, SMTP or web server, an open DNS resolver or BitTorrent, its region, city, postal code and coordinates, its reverse DNS hostname, the organization it is registered to and its abuse contact. The key is sent in the Authorization header. Private and reserved addresses are not looked up. Terms: https://vpndetection.io/terms, privacy: https://vpndetection.io/privacy.
+>The `api_key` is optional: the module works without one, unlimited. Without a key the API answers whether the address is a privacy relay or a Tor relay, the relay's provider, the anycast flag, the country, the ASN and the reverse DNS hostname, and the VPN flag only on a caller's first lookups of a day. A free key keeps the VPN flag. A paid key also answers the hosting, CDN and residential, datacenter, mobile and public proxy flags, the VPN and hosting providers, the mobile carrier and satellite flags, whether the address runs an SSH, SMTP or web server, an open DNS resolver or BitTorrent, its region, city, postal code and coordinates, the organization it is registered to and its abuse contact. An answer without the VPN flag is marked partial, so the address never reads as no VPN. The key is sent in the Authorization header. Private and reserved addresses are not looked up. Terms: https://vpndetection.io/terms, privacy: https://vpndetection.io/privacy.
 
 - **config**:
 >api_key
@@ -4203,14 +4237,14 @@ An expansion and hover module to check an IP address for VPN, privacy relay, Tor
 >An IP address attribute (ip-src or ip-dst).
 
 - **output**:
->A geolocation object with the country (with a key, down to the city), an asn object, and a vpndetection-ip object with the flags that are set and the provider, confidence and last-seen date behind each detection, and with a key the hostname, organization and abuse contact.
+>A geolocation object with the country (with a paid key, down to the city), an asn object, and a vpndetection-ip object with the flags that are set and the provider, confidence and last-seen date behind each detection, and with a paid key the organization and abuse contact.
 
 - **references**:
 > - https://vpndetection.io/api
 > - https://docs.vpndetection.io
 
 - **requirements**:
->A VPNDetection API key (optional: without one the API answers the VPN, relay and Tor flags, the country and the ASN)
+>A VPNDetection API key (optional: a free key keeps the VPN flag, a paid key adds the other flags)
 
 -----
 
