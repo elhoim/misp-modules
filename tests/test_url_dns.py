@@ -262,6 +262,13 @@ def test_unsupported_type_and_invalid_uuid(resolver):
 
 def test_metadata_and_no_query():
     assert url_dns.handler() is False
-    assert url_dns.introspection() == {"input": ["url"], "format": "misp_standard"}
+    assert url_dns.introspection() == {
+        "topics": ["DNS and passive DNS", "Routing and ASN", "URLs and web archives"],
+        "input": ["url"],
+        "format": "misp_standard",
+        "output": [],
+        "objects": ["asn", "ip-port"],
+        "analyst_data": False,
+    }
     assert url_dns.version()["config"] == ["nameserver"]
     assert url_dns.version()["module-type"] == ["expansion"]

@@ -13,7 +13,7 @@ do not need to edit `__all__` in `__init__.py`. Files whose names start with `_`
 are ignored. The filename without `.py` is the module's API identifier, which is
 also used in MISP settings; `moduleinfo['name']` is its display name.
 
-After writing a module, follow [Install and enable your module](#install-and-enable-your-module)
+After writing a module, [classify it by topic](#documentation) and follow [Install and enable your module](#install-and-enable-your-module)
 below to make it available in MISP.
 
 ~~~python
@@ -160,11 +160,42 @@ organisation restriction and supported input.
 
 ### introspection
 
-The function that returns a dict of the supported attributes (input and output) by your expansion module.
+`GET /modules` returns the dictionary from `introspection()` under `mispattributes`.
+Clients can use it to choose an expansion before sending a query. Declare the union
+of possible results across inputs, configurations and provider responses. A single
+response may contain any subset of these results, including none.
+
+* `topics` lists the [catalog topics](topics.md) that describe the module’s tasks.
+  Return a list of strings even if only one topic applies. Older and custom
+  modules may omit this field.
+* `input` lists the attribute types or object templates accepted by the module.
+* `objects` lists the exact template names of returned MISP objects, including
+  objects built by shared parsers. Use `[]` for attribute-only modules.
+* `output` lists standalone attribute types in both formats. Exclude object fields
+  and the source attribute echoed for references or tags. Use `[]` for object-only
+  modules. Simplified responses can also specify `freetext` for the MISP importer.
+* `analyst_data` is `True` when the module can return MISP analyst Notes, Opinions
+  or Relationships. An `annotation` object or an object reference alone leaves it `False`.
+
+For open-ended results, such as imported events, list known outputs and set
+`objects_dynamic` or `output_dynamic` to `True` for each list that may contain
+additional values. Clients should treat a missing key in a legacy or custom
+module as unknown and can fall back to their own mapping.
+
+Run `poetry run pytest tests/test_expansion_metadata.py` when adding or changing
+an expansion. CI compares the declared lists with literal `MISPObject` names,
+standalone event attributes and simplified result rows. If the module delegates
+to a shared parser, include its output sources in `SHARED_PARSERS` in that test.
+Cover dynamically chosen names in the module's response tests.
 
 ~~~python
-mispattributes = {'input': ['link', 'url'],
-                  'output': ['attachment', 'malware-sample']}
+mispattributes = {
+    "topics": ["Malware and file reputation", "URLs and web archives"],
+    "input": ["link", "url"],
+    "output": ["attachment", "malware-sample"],
+    "objects": [],
+    "analyst_data": False,
+}
 
 def introspection():
     return mispattributes
@@ -343,13 +374,16 @@ An expansion module can also be triggered on a whole MISP object instead of a si
 To make a module available for object enrichment:
 
 * list the **object template names** your module accepts in `mispattributes['input']` (object names and attribute types share the same namespace),
-* declare `'output': ['MISP objects']` and `'format': 'misp_standard'`,
+* set `format` to `misp_standard` and declare the possible outputs as described in [introspection](#introspection),
 * read the object from the `object` key of the request in your handler.
 
 ~~~python
 mispattributes = {
+    "topics": ["Domains and WHOIS", "Examples and testing"],
     "input": ["domain-ip"],          # object template name, not an attribute type
-    "output": ["MISP objects"],
+    "output": ["comment"],
+    "objects": ["whois"],
+    "analyst_data": False,
     "format": "misp_standard",
 }
 ~~~
@@ -434,8 +468,11 @@ from pymisp import MISPEvent, MISPObject
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Domains and WHOIS", "Examples and testing"],
     "input": ["domain-ip"],
-    "output": ["MISP objects"],
+    "output": ["comment"],
+    "objects": ["whois"],
+    "analyst_data": False,
     "format": "misp_standard",
 }
 
@@ -826,7 +863,24 @@ cd ../
 
 ## Documentation
 
-In order to provide documentation about some modules that require specific input / output / configuration, the [index.md](index.md) file contains detailed information about the general purpose, requirements, features, input and ouput of each of these modules:
+Each built-in module has a type (expansion, import, export, action or gathering)
+and one or more [topics](topics.md). Choose topics that describe what users can
+do with the module. For example, `url_dns` resolves the host in a URL and returns
+ASN information, so it appears under **DNS and passive DNS**, **Routing and ASN**
+and **URLs and web archives**.
+
+1. Add a `topics` list to the dictionary returned by [introspection()](#introspection).
+   Reuse existing topic names and list each one once, in alphabetical order.
+2. If you write a separate guide in `documentation/<directory>/`, link the same
+   topics below its title, for example
+   `**Topics** [DNS and passive DNS](../mkdocs/topics.md#dns-and-passive-dns)`.
+   For a JSON guide, use a top-level `"topics": ["DNS and passive DNS"]` array.
+3. Run `make generate_docs` from the repository root and commit the updated
+   references, indexes and [topics.json](https://github.com/MISP/misp-modules/blob/main/documentation/topics.json).
+   The generator loads all modules and checks for missing or duplicate topics.
+   Install the system dependencies in the [installation guide](install.md) first.
+
+The generator reads these fields from the metadata returned by `version()`.
 
 - **description** - quick description of the general purpose of the module, as the one given by the moduleinfo
 - **requirements** - special libraries needed to make the module work

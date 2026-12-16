@@ -47,8 +47,12 @@ from . import check_input_attribute, standard_error_message
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Email and phishing"],
     "input": ["domain", "hostname", "url"],
     "format": "misp_standard",
+    "output": ["link"],
+    "objects": ["phishing"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

@@ -24,6 +24,7 @@ from censys.search import CensysCertificates, CensysHosts
 misperrors = {"error": "Error"}
 moduleconfig = ["api_id", "api_secret"]
 mispattributes = {
+    "topics": ["Certificates and keys", "Geolocation and mapping", "Network infrastructure"],
     "input": [
         "ip-src",
         "ip-dst",
@@ -38,6 +39,9 @@ mispattributes = {
         "x509-fingerprint-sha256",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "geolocation", "ip-port", "x509"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

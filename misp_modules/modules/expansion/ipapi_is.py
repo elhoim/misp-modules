@@ -6,7 +6,14 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Geolocation and mapping", "Network infrastructure", "Routing and ASN"],
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "geolocation", "ipapi-is-ip"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": 1,
     "author": "ipapi.is",

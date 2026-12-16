@@ -9,6 +9,12 @@ from pymisp.exceptions import PyMISPError
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": [
+        "Detection rules and queries",
+        "Malware and file reputation",
+        "Threat actors and campaigns",
+        "Threat intelligence lookups",
+    ],
     "input": [
         "text",
         "other",
@@ -21,8 +27,10 @@ mispattributes = {
         "link",
         "url",
     ],
-    "output": ["MISP objects", "link", "threat-actor"],
     "format": "misp_standard",
+    "output": ["comment", "link", "threat-actor"],
+    "objects": ["file", "intrusion-set", "malware", "yara"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.0",

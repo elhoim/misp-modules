@@ -35,6 +35,7 @@ from misp_modules.lib.observation_times import set_observation_window
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "ip-src",
         "ip-dst",
@@ -47,8 +48,10 @@ mispattributes = {
         "email-src",
         "email-dst",
     ],
-    "output": ["text"],
     "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["annotation"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

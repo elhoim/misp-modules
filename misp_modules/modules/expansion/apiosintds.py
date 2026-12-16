@@ -16,6 +16,7 @@ log.addHandler(apiodbg)
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "domain",
         "domain|ip",
@@ -42,7 +43,12 @@ mispattributes = {
         "sha256",
         "link",
         "text",
+        "filename",
+        "mime-type",
+        "size-in-bytes",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

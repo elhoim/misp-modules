@@ -28,8 +28,12 @@ misperrors = {
 }
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Network infrastructure"],
     "input": ["ip-src", "ip-dst", "ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["honeypot"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

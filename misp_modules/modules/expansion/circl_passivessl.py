@@ -6,8 +6,12 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Certificates and keys"],
     "input": ["ip-src", "ip-dst", "ip-src|port", "ip-dst|port"],
     "format": "misp_standard",
+    "output": ["ip-src", "ip-dst", "ip-src|port", "ip-dst|port"],
+    "objects": ["x509"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.2",

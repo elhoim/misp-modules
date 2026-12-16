@@ -6,7 +6,14 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["md5", "sha1", "sha256", "sha512"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Malware and file reputation"],
+    "input": ["md5", "sha1", "sha256", "sha512"],
+    "format": "misp_standard",
+    "output": ["link"],
+    "objects": ["annotation", "file"],
+    "analyst_data": False,
+}
 moduleconfig = ["mwdb_apikey", "mwdb_url"]
 moduleinfo = {
     "version": "1",

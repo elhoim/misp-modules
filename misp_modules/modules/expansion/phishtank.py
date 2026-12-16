@@ -15,7 +15,14 @@ from . import check_input_attribute
 API_URL = "https://checkurl.phishtank.com/checkurl/"
 REFERENCE = "https://phishtank.org/api_info.php"
 MAX_SNAPSHOT = 64 * 1024 * 1024
-mispattributes = {"input": ["url"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Blocklists and reputation", "Email and phishing", "URLs and web archives"],
+    "input": ["url"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "phishing"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey"]
 moduleinfo = {
     "version": "1.0",

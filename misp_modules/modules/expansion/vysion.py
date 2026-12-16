@@ -8,6 +8,7 @@ from . import standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Data breaches and exposure", "Threat actors and campaigns", "Threat intelligence lookups"],
     "input": [
         "email",
         "domain",
@@ -21,6 +22,9 @@ mispattributes = {
         "dash",
     ],
     "format": "misp_standard",
+    "output": ["btc", "domain", "dot", "email", "eth", "trx", "url", "xmr", "xrp", "zec"],
+    "objects": ["vysion-page", "vysion-ransomware-feed"],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

@@ -20,6 +20,7 @@ import pymisp
 import vt
 
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Threat intelligence lookups"],
     "input": [
         "hostname",
         "domain",
@@ -31,6 +32,9 @@ mispattributes = {
         "url",
     ],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["asn", "domain-ip", "file", "google-threat-intelligence-report", "url", "whois"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

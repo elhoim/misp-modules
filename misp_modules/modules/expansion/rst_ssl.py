@@ -32,7 +32,14 @@ _INPUTS = [
 ]
 # misp_standard: return a real x509 MISPObject (searchable subject/issuer,
 # pivotable fingerprints) instead of a text blob.
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Certificates and keys"],
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["x509"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.2",

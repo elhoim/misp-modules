@@ -1,6 +1,13 @@
 from misp_modules.lib.plum_island import COMMON_CONFIG, REFERENCE, PlumError, address, annotation, domain, run
 
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Network infrastructure"],
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = COMMON_CONFIG + ["hostname"]
 moduleinfo = {
     "version": "1",

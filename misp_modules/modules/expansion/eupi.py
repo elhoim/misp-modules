@@ -5,7 +5,13 @@ import json
 from pyeupi import PyEUPI
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["hostname", "domain", "url"], "output": ["freetext"]}
+mispattributes = {
+    "topics": ["Email and phishing", "URLs and web archives"],
+    "input": ["hostname", "domain", "url"],
+    "output": ["freetext"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.1",
     "author": "Raphaël Vinot",

@@ -2,6 +2,7 @@ from misp_modules.lib.observation_times import observation_datetime, set_observa
 from misp_modules.lib.plum_island import COMMON_CONFIG, REFERENCE, PlumError, address, annotation, run, search_query
 
 mispattributes = {
+    "topics": ["Certificates and keys", "Network infrastructure"],
     "input": [
         "ip-src",
         "ip-dst",
@@ -12,6 +13,9 @@ mispattributes = {
         "x509-fingerprint-sha256",
     ],
     "format": "misp_standard",
+    "output": ["ip-dst"],
+    "objects": ["annotation"],
+    "analyst_data": False,
 }
 moduleconfig = COMMON_CONFIG.copy()
 moduleinfo = {

@@ -5,6 +5,7 @@ import requests
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "md5",
         "sha1",
@@ -16,6 +17,8 @@ mispattributes = {
         "ip-src|port",
     ],
     "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

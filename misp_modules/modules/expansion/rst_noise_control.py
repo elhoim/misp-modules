@@ -36,7 +36,14 @@ _INPUTS = [
     "hostname|port",
     "domain|port",
 ]
-mispattributes = {"input": _INPUTS, "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Blocklists and reputation"],
+    "input": _INPUTS,
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["annotation", "rst-noise"],
+    "analyst_data": False,
+}
 
 moduleinfo = {
     "version": "0.4",

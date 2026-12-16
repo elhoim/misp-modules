@@ -32,7 +32,14 @@ moduleinfo = {
     "output": "",
 }
 moduleconfig = ["connection"]
-mispattributes = {"input": ["attachment", "malware-sample"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
+    "input": ["attachment", "malware-sample"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["av-signature"],
+    "analyst_data": False,
+}
 
 
 def create_response(original_attribute: dict, software: str, signature: Optional[str] = None) -> dict:

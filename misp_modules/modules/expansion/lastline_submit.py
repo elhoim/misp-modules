@@ -16,14 +16,15 @@ misperrors = {
 }
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": [
         "attachment",
         "malware-sample",
         "url",
     ],
-    "output": [
-        "link",
-    ],
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

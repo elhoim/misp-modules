@@ -10,7 +10,14 @@ from misp_modules.lib.observation_times import set_observation_window
 from . import check_input_attribute
 
 MAX_INPUT = 65536
-mispattributes = {"input": ["text"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Data conversion and reporting"],
+    "input": ["text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["encoding"]
 moduleinfo = {
     "version": "1.0",

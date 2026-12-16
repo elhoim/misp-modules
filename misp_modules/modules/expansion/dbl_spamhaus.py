@@ -16,8 +16,12 @@ resolver.lifetime = 0.2
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Domains and WHOIS"],
     "input": ["domain", "domain|ip", "hostname", "hostname|port"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["reputation"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.2",

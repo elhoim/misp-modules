@@ -6,7 +6,14 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["exploit", "reputation", "vulnerability"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.3",
     "author": "Igor Ivanov",

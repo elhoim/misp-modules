@@ -13,6 +13,7 @@ from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "btc",
         "domain",
@@ -28,6 +29,9 @@ mispattributes = {
         "url",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["trustar_report"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

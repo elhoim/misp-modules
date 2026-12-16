@@ -16,7 +16,14 @@ from pymisp.exceptions import PyMISPError
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["url"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["URLs and web archives"],
+    "input": ["url"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["shortened-link"],
+    "analyst_data": False,
+}
 moduleconfig = ["additional_shorteners", "max_redirects", "timeout"]
 moduleinfo = {
     "version": "1.0",

@@ -9,7 +9,14 @@ import requests
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["md5", "sha1", "sha256"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
+    "input": ["md5", "sha1", "sha256"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["MVISION Insights Details"],
+    "analyst_data": False,
+}
 
 # possible module-types: 'expansion', 'hover' or both
 moduleinfo = {

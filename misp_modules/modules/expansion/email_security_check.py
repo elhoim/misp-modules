@@ -12,7 +12,14 @@ except ImportError:
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["DNS and passive DNS", "Email and phishing"],
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["domain-ip"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Mihai Saveanu",

@@ -9,7 +9,14 @@ from . import check_input_attribute
 
 BASE_URL = "https://api.dnsdumpster.com/domain"
 RECORD_TYPES = ("a", "aaaa", "cname", "mx", "ns", "txt")
-mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["DNS and passive DNS", "Domains and WHOIS"],
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "dns-record", "domain-ip"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "page", "max_results"]
 moduleinfo = {
     "version": "1.0",

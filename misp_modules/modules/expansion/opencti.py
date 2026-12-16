@@ -16,9 +16,12 @@ VALUE_TYPES = {
     "email-dst": "Email-Addr",
 }
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [*VALUE_TYPES, "ip-src", "ip-dst", *HASH_TYPES, *(f"filename|{kind}" for kind in HASH_TYPES)],
-    "output": ["text", "link"],
     "format": "misp_standard",
+    "output": ["text", "link"],
+    "objects": [],
+    "analyst_data": False,
 }
 moduleconfig = ["url", "token", "max_results", "timeout"]
 moduleinfo = {

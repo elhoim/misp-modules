@@ -48,8 +48,11 @@ moduleconfig = [
 ]
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["attachment", "malware-sample", "url", "domain"],
     "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 

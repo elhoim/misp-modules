@@ -14,8 +14,17 @@ logger.setLevel(logging.INFO)
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": [
+        "Blocklists and reputation",
+        "Network infrastructure",
+        "Threat intelligence lookups",
+        "Vulnerabilities and advisories",
+    ],
     "input": ["ip-src", "ip-dst", "vulnerability"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["greynoise-ip", "greynoise-ip-details", "greynoise-vuln-info"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "2.0",

@@ -34,6 +34,7 @@ moduleinfo = {
 }
 moduleconfig = []
 mispattributes = {
+    "topics": ["Detection rules and queries"],
     "input": [
         "md5",
         "sha1",
@@ -44,6 +45,8 @@ mispattributes = {
         "imphash",
     ],
     "output": ["yara"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 

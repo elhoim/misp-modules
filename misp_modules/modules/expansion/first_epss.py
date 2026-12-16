@@ -134,7 +134,14 @@ moduleinfo = {
     "input": "vulnerability",
     "output": "MISP objects linked to the original attribute.",
 }
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["epss-score"],
+    "analyst_data": False,
+}
 moduleconfig = ["max_results"]
 REQUIRED = []
 

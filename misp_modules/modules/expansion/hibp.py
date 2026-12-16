@@ -9,8 +9,12 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Data breaches and exposure", "Identity and OSINT"],
     "input": ["email-dst", "email-src"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["breach"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.4",

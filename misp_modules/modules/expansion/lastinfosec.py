@@ -9,8 +9,14 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Indicator sharing", "Threat intelligence lookups"],
     "input": ["md5", "sha1", "sha256", "ip-src", "ip-dst", "domain", "hostname", "url"],
     "format": "misp_standard",
+    "output": ["domain", "ip-dst", "text"],
+    "objects": ["annotation"],
+    "analyst_data": False,
+    "objects_dynamic": True,
+    "output_dynamic": True,
 }
 moduleconfig = ["apikey", "url", "max_results"]
 moduleinfo = {

@@ -156,8 +156,12 @@ moduleinfo = {
     "output": "MISP objects linked to the original attribute.",
 }
 mispattributes = {
+    "topics": ["Certificates and keys", "Network infrastructure"],
     "input": ["ip-src", "ip-dst", "domain", "hostname", "x509-fingerprint-sha256"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "network-connection", "x509"],
+    "analyst_data": False,
 }
 moduleconfig = ["api_token", "organization_id", "max_results"]
 REQUIRED = ["api_token", "organization_id"]

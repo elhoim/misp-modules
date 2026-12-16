@@ -8,9 +8,12 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Malware and file reputation", "URLs and web archives"],
     "input": ["domain", "hostname", "ip-src", "ip-dst", "md5", "sha256", "url"],
-    "output": ["url", "filename", "md5", "sha256"],
     "format": "misp_standard",
+    "output": ["url"],
+    "objects": ["file", "virustotal-report"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

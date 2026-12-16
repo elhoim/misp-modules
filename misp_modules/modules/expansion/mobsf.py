@@ -13,7 +13,14 @@ import requests
 from pymisp import MISPEvent, MISPObject
 from pymisp.exceptions import PyMISPError
 
-mispattributes = {"input": ["md5", "attachment", "malware-sample"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
+    "input": ["md5", "attachment", "malware-sample"],
+    "format": "misp_standard",
+    "output": ["domain", "email-dst", "url"],
+    "objects": ["android-app", "file", "sandbox-report", "software"],
+    "analyst_data": False,
+}
 moduleconfig = ["url", "apikey", "timeout", "max_size_mb"]
 moduleinfo = {
     "version": "1.0",

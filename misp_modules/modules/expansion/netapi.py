@@ -12,9 +12,12 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["domain", "hostname", "url", "domain|ip", "ip-src", "ip-dst"],
-    "output": ["text", "datetime", "link"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["reputation"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.2",

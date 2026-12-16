@@ -7,8 +7,12 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": ["hostname", "domain", "domain|ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["dns-record"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.5",

@@ -13,7 +13,14 @@ from . import check_input_attribute
 
 DEFAULT_URL = "https://nerd.cesnet.cz/nerd"
 REFERENCE = "https://github.com/CESNET/NERD"
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Blocklists and reputation"],
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "domain-ip"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "mode"]
 moduleinfo = {
     "version": "1.0",

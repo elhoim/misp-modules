@@ -4,6 +4,7 @@ from urllib.parse import urlsplit
 import requests
 
 mispattributes = {
+    "topics": ["Case management"],
     "input": [
         "ip-src",
         "ip-dst",
@@ -30,8 +31,10 @@ mispattributes = {
         "vulnerability",
         "text",
     ],
-    "output": ["link"],
     "format": "misp_standard",
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

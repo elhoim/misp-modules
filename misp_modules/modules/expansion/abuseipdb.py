@@ -8,8 +8,12 @@ from . import check_input_attribute, checking_error, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst", "hostname", "domain", "domain|ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["abuseipdb"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "0.1",

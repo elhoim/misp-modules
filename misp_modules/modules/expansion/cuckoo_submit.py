@@ -36,8 +36,11 @@ moduleinfo = {
 misperrors = {"error": "Error"}
 moduleconfig = ["api_url", "api_key"]
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["attachment", "malware-sample", "url", "domain"],
     "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 

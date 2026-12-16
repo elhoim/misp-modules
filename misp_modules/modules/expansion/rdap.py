@@ -9,8 +9,12 @@ from pymisp import MISPAttribute, MISPEvent, MISPObject
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["Domains and WHOIS"],
     "input": ["domain", "hostname", "ip-src", "ip-dst", "url"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["whois"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": 2,

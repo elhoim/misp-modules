@@ -5,7 +5,14 @@ from ipaddress import ip_address, ip_network
 import requests
 from pymisp import MISPEvent, MISPObject
 
-mispattributes = {"input": ["ip-src", "ip-dst", "AS"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Network infrastructure", "Routing and ASN"],
+    "input": ["ip-src", "ip-dst", "AS"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["asn"],
+    "analyst_data": False,
+}
 moduleconfig = ["sourceapp"]
 moduleinfo = {
     "version": "1",

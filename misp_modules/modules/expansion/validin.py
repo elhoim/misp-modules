@@ -23,8 +23,12 @@ log.addHandler(stream)
 # MISP Module Interface
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Certificates and keys", "DNS and passive DNS", "Network infrastructure", "URLs and web archives"],
     "input": ["domain", "hostname", "ip-src", "ip-dst"],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["dns-record", "http-request", "http-response", "whois", "x509"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.2",

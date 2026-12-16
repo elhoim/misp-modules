@@ -28,6 +28,7 @@ from pymisp.exceptions import PyMISPError
 from . import check_input_attribute, standard_error_message
 
 mispattributes = {
+    "topics": ["DNS and passive DNS"],
     "input": [
         "domain",
         "hostname",
@@ -44,6 +45,9 @@ mispattributes = {
         "ip-dst|port",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["dns-resource-record"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.0",

@@ -139,7 +139,14 @@ moduleinfo = {
     "input": "link",
     "output": "A report object with title, type, source links and PDF attachment, linked to the original attribute.",
 }
-mispattributes = {"input": ["link"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Threat actors and campaigns", "Threat intelligence lookups"],
+    "input": ["link"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["report"],
+    "analyst_data": False,
+}
 moduleconfig = ["api_token", "max_size_mb", "max_results"]
 REQUIRED = ["api_token"]
 

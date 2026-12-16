@@ -10,7 +10,14 @@ from uuid import UUID
 
 from pymisp import MISPObject
 
-mispattributes = {"input": ["sha256", "file"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Endpoint security", "Malware and file reputation", "Vulnerabilities and advisories"],
+    "input": ["sha256", "file"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1",
     "author": "MISP Project",

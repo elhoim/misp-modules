@@ -7,7 +7,13 @@ import zipfile
 import requests
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["attachment", "malware-sample"], "output": ["link"]}
+mispattributes = {
+    "topics": ["Malware and file reputation"],
+    "input": ["attachment", "malware-sample"],
+    "output": ["link"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1",
     "author": "Karen Yousefi",

@@ -5,6 +5,7 @@ import requests
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": [
         "hostname",
         "domain",
@@ -28,6 +29,8 @@ mispattributes = {
         "hostname",
         "whois-registrant-email",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

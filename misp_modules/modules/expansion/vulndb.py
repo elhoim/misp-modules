@@ -15,7 +15,13 @@ log = logging.getLogger("vulndb")
 VULNDB_URL = "https://vulndb.flashpoint.io"
 REQUEST_TIMEOUT = 30
 
-mispattributes = {"input": ["vulnerability"], "output": ["text", "link", "cpe"]}
+mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
+    "input": ["vulnerability"],
+    "output": ["text", "link", "cpe"],
+    "objects": [],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Koen Van Impe",

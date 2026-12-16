@@ -8,8 +8,12 @@ from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["domain", "hostname", "url", "ip-src", "ip-dst", "md5", "sha1", "sha256", "email-src", "email-dst"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "warninglist-match"],
+    "analyst_data": False,
 }
 moduleconfig = ["warninglists_path", "slow_search", "max_results"]
 moduleinfo = {

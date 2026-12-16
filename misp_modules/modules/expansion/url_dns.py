@@ -12,7 +12,14 @@ from pymisp.exceptions import PyMISPError
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["url"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["DNS and passive DNS", "Routing and ASN", "URLs and web archives"],
+    "input": ["url"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["asn", "ip-port"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.0",
     "author": "MISP",

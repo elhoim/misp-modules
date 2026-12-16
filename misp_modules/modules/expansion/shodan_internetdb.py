@@ -6,7 +6,14 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Network infrastructure", "Threat intelligence lookups", "Vulnerabilities and advisories"],
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": ["cpe", "hostname", "vulnerability"],
+    "objects": ["annotation", "ip-port"],
+    "analyst_data": False,
+}
 moduleconfig = []
 moduleinfo = {
     "version": "1",

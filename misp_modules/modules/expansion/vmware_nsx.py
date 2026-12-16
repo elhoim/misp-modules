@@ -29,6 +29,7 @@ misperrors = {
 }
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": [
         "attachment",
         "malware-sample",
@@ -38,6 +39,9 @@ mispattributes = {
         "sha256",
     ],
     "format": "misp_standard",
+    "output": ["link"],
+    "objects": ["domain-ip", "file", "http-request", "network-connection", "sandbox-report", "sb-signature", "url"],
+    "analyst_data": False,
 }
 
 moduleinfo = {

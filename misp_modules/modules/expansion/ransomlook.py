@@ -35,7 +35,14 @@ def _misp_attribute_types():
 
 _INPUT_TYPES = list(dict.fromkeys([*_misp_attribute_types(), "freetext"]))
 
-mispattributes = {"input": _INPUT_TYPES, "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Data breaches and exposure", "Threat actors and campaigns", "Threat intelligence lookups"],
+    "input": _INPUT_TYPES,
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["breach", "intrusion-set", "organization", "ransom-note", "ransomware-group-post"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "1.1",
     "author": "MISP Project",

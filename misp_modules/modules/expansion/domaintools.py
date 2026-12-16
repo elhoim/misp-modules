@@ -18,6 +18,7 @@ log.addHandler(ch)
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Domains and WHOIS"],
     "input": [
         "domain",
         "email-src",
@@ -35,9 +36,14 @@ mispattributes = {
         "whois-registrant-name",
         "whois-registrar",
         "whois-creation-date",
+        "text",
         "freetext",
         "domain",
+        "ip-src",
+        "ip-dst",
     ],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

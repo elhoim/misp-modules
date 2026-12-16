@@ -13,8 +13,12 @@ from misp_modules.lib.beaconbeagle import HASH, Client, canonical, convert, host
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Network infrastructure", "Threat actors and campaigns", "Threat intelligence lookups"],
     "input": ["ip-src", "ip-dst", "domain", "hostname", "url", "sha256", "AS", "text"],
     "format": "misp_standard",
+    "output": ["AS", "attachment", "domain", "ip-dst", "link", "url", "user-agent"],
+    "objects": ["annotation", "ip-port", "malware-config"],
+    "analyst_data": False,
 }
 moduleconfig = {"max_configs": "Maximum decoded configurations per lookup, 1–20 (default 10)."}
 moduleinfo = {

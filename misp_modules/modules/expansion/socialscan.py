@@ -27,6 +27,7 @@ moduleinfo = {
     "output": "One user-account object per online platform the email address or username has an account on.",
 }
 mispattributes = {
+    "topics": ["Identity and OSINT"],
     "input": [
         "github-username",
         "target-user",
@@ -37,6 +38,9 @@ mispattributes = {
         "whois-registrant-email",
     ],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["user-account"],
+    "analyst_data": False,
 }
 moduleconfig = []
 

@@ -17,8 +17,12 @@ ch.setFormatter(formatter)
 log.addHandler(ch)
 
 mispattributes = {
+    "topics": ["Geolocation and mapping"],
     "input": ["ip-src", "ip-dst", "domain|ip"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["geolocation"],
+    "analyst_data": False,
 }
 moduleconfig = ["local_geoip_db", "local_geolite_db"]
 # possible module-types: 'expansion', 'hover' or both

@@ -11,9 +11,12 @@ misperrors = {"error": "Error"}
 IP_TYPES = ["ip-src", "ip-dst", "ip-src|port", "ip-dst|port"]
 DOMAIN_TYPES = ["domain", "hostname", "domain|ip", "url"]
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": IP_TYPES + DOMAIN_TYPES,
-    "output": ["text"],
     "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["annotation"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1.1",

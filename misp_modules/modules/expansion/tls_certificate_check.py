@@ -6,7 +6,14 @@ from datetime import datetime, timezone
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["domain", "hostname"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Certificates and keys"],
+    "input": ["domain", "hostname"],
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["x509"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Mihai Saveanu",

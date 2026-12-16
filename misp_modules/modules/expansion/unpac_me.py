@@ -5,7 +5,14 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["sha256"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
+    "input": ["sha256"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file"],
+    "analyst_data": False,
+}
 moduleconfig = ["apikey", "max_results"]
 moduleinfo = {
     "version": "1",

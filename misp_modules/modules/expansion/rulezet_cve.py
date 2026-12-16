@@ -24,7 +24,14 @@ RULE_TEMPLATES = {
 }
 METADATA_FIELDS = ("author", "description", "license", "source", "version")
 
-mispattributes = {"input": ["vulnerability"], "output": ["MISP objects"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Detection rules and queries", "Vulnerabilities and advisories"],
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "rulezet-metadata", "sigma", "suricata", "wazuh-rule", "yara"],
+    "analyst_data": False,
+}
 moduleconfig = {
     "max_rules": "Maximum unique rules to return (1–50, default 10).",
     "formats": "Optional comma-separated selection of sigma, suricata, wazuh, and yara.",

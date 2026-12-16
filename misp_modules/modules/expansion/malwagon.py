@@ -4,8 +4,12 @@ from . import check_input_attribute, checking_error, standard_error_message
 from ._malwagon_api import DEFAULT_TIMEOUT, MalwagonClient, MalwagonError, MalwagonResults, is_sha256
 
 mispattributes = {
+    "topics": ["Malware and file reputation", "Sandbox analysis"],
     "input": ["sha256", "filename|sha256"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["file", "sandbox-report"],
+    "analyst_data": False,
 }
 moduleinfo = {
     "version": "1",

@@ -19,8 +19,12 @@ IP_TYPES = ("ip-src", "ip-dst")
 DNS_TYPES = ("domain", "hostname")
 MAX_BYTES = 20 * 1024 * 1024
 mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
     "input": [*HASH_LENGTHS, *IP_TYPES, *DNS_TYPES, "url", "attachment", "text"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file", "sandbox-report"],
+    "analyst_data": False,
 }
 moduleconfig = ["apikey", "backend", "submit", "cloud_sample_sharing"]
 moduleinfo = {

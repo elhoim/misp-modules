@@ -9,6 +9,7 @@ from . import check_input_attribute, standard_error_message
 
 misperrors = {"error": "Error"}
 mispattributes = {
+    "topics": ["Blocklists and reputation", "Malware and file reputation", "Threat intelligence lookups"],
     "input": [
         "hostname",
         "domain",
@@ -22,6 +23,9 @@ mispattributes = {
         "ip-dst|port",
     ],
     "format": "misp_standard",
+    "output": ["domain"],
+    "objects": ["asn", "domain-ip", "file", "url", "virustotal-report", "whois"],
+    "analyst_data": False,
 }
 
 # possible module-types: 'expansion', 'hover' or both

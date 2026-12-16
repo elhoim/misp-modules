@@ -15,7 +15,14 @@ from uuid import UUID
 
 from pymisp import MISPEvent, MISPObject
 
-mispattributes = {"input": ["attachment", "malware-sample"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["File and media analysis", "Malware and file reputation"],
+    "input": ["attachment", "malware-sample"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "file", "malware-analysis"],
+    "analyst_data": False,
+}
 moduleconfig = ["binary", "timeout", "max_size_mb"]
 moduleinfo = {
     "version": "1",

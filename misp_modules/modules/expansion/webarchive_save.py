@@ -12,7 +12,14 @@ import requests
 from pymisp import MISPObject
 from urllib3.util import Timeout
 
-mispattributes = {"input": ["url", "link"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["URLs and web archives"],
+    "input": ["url", "link"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "page-capture"],
+    "analyst_data": False,
+}
 moduleconfig = ["access_key", "secret_key", "timeout", "poll_attempts"]
 moduleinfo = {
     "version": "1.0",

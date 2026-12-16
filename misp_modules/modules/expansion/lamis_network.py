@@ -7,7 +7,14 @@ from requests.exceptions import RequestException, Timeout
 
 from . import check_input_attribute, standard_error_message
 
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Blocklists and reputation"],
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": ["comment"],
+    "objects": ["asn", "geolocation"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.1",
     "author": "Vito Grecciani",

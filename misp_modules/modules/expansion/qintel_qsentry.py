@@ -37,9 +37,12 @@ moduleconfig = ["token", "remote"]
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Blocklists and reputation"],
     "input": ["ip-src", "ip-dst"],
-    "output": ["ip-src", "ip-dst", "AS", "freetext"],
     "format": "misp_standard",
+    "output": [],
+    "objects": ["Qintel Threat Enrichment", "asn"],
+    "analyst_data": False,
 }
 
 TAG_COLOR = {"benign": "#27ae60", "suspicious": "#e6a902", "malicious": "#c0392b"}

@@ -7,7 +7,14 @@ import requests
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["vulnerability"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Vulnerabilities and advisories"],
+    "input": ["vulnerability"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation", "vulnerability"],
+    "analyst_data": False,
+}
 moduleconfig = ["url", "username", "password", "max_results"]
 moduleinfo = {
     "version": "1",

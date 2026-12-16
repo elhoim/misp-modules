@@ -5,7 +5,11 @@ from maclookup import ApiClient, exceptions
 misperrors = {"error": "Error"}
 
 mispattributes = {
+    "topics": ["Network infrastructure"],
     "input": ["mac-address"],
+    "output": ["text"],
+    "objects": [],
+    "analyst_data": False,
 }
 
 moduleinfo = {

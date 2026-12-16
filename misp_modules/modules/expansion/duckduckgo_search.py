@@ -6,7 +6,14 @@ from uuid import UUID
 from pymisp import MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["url", "domain", "hostname", "text"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Identity and OSINT"],
+    "input": ["url", "domain", "hostname", "text"],
+    "format": "misp_standard",
+    "output": [],
+    "objects": ["annotation"],
+    "analyst_data": False,
+}
 moduleconfig = ["max_results", "timeout"]
 moduleinfo = {
     "version": "1",

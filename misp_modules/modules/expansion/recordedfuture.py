@@ -64,19 +64,13 @@ ATTRIBUTESTYPES = [
     "weakness",
 ]
 
-OUTPUTATTRIBUTESTYPES = ATTRIBUTESTYPES + [
-    "email-src",
-    "malware-sample",
-    "text",
-    "target-org",
-    "threat-actor",
-    "target-user",
-]
-
 mispattributes = {
+    "topics": ["Threat intelligence lookups"],
     "input": ATTRIBUTESTYPES,
-    "output": OUTPUTATTRIBUTESTYPES,
     "format": "misp_standard",
+    "output": [],
+    "objects": ["Recorded Future Enrichment"],
+    "analyst_data": False,
 }
 
 LOGGER = logging.getLogger("recorded_future")

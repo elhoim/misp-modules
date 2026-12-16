@@ -5,7 +5,14 @@ import socket
 from pymisp import MISPAttribute, MISPEvent, MISPObject
 
 misperrors = {"error": "Error"}
-mispattributes = {"input": ["ip-src", "ip-dst"], "format": "misp_standard"}
+mispattributes = {
+    "topics": ["Certificates and keys", "Network infrastructure"],
+    "input": ["ip-src", "ip-dst"],
+    "format": "misp_standard",
+    "output": ["text"],
+    "objects": ["passive-ssh"],
+    "analyst_data": False,
+}
 moduleinfo = {
     "version": "0.2",
     "author": "Mihai Saveanu",
